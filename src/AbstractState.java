@@ -1,11 +1,10 @@
-public abstract class AbstractState implements State {
+public abstract class AbstractState<C> implements State<C> {
 
-    protected Juca _juca;
+    protected C _character;
 
-    public AbstractState(Juca juca)
+    public AbstractState(C character)
     {
-        _juca = juca;
-        Enter();
+        _character = character;
     }
 
     public abstract void Execute();
@@ -15,5 +14,7 @@ public abstract class AbstractState implements State {
 
     @Override
     public void Leave() { }
+
+    public C GetCharacter() { return _character; }
 
 }

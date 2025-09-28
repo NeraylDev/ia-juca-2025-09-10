@@ -1,4 +1,4 @@
-public class WorkingState extends AbstractState
+public class WorkingState extends AbstractState<Juca>
 {
     public WorkingState(Juca juca)
     {
@@ -8,27 +8,27 @@ public class WorkingState extends AbstractState
     @Override
     public void Enter()
     {
-        System.out.println("Hora de ir para o trabalho!");
+        System.out.print("Hora de ir para o trabalho!\n");
     }
 
     @Override
     public void Execute()
     {
-        System.out.println("Trabalhando...");
+        GetCharacter().PrintStats("Trabalhando...");
 
-        _juca.setHunger(_juca.getHunger() + 2);
-        _juca.setFatigue(_juca.getFatigue() + 5);
+        GetCharacter().IncreaseHunger(2);
+        GetCharacter().IncreaseFatigue(5);
 
-        if (_juca.getFatigue() > 50 || _juca.getHunger() > 10)
+        if (GetCharacter().getFatigue() > 50 || GetCharacter().getHunger() > 10)
             Leave();
     }
 
     @Override
     public void Leave()
     {
-        if (_juca.getFatigue() > 50)
-            _juca.ChangeState(new SleepingState(_juca));
+        if (GetCharacter().getFatigue() > 50)
+            GetCharacter().SetState(new SleepingState(GetCharacter()));
         else
-            _juca.ChangeState(new EatingState(_juca));
+            GetCharacter().SetState(new EatingState(GetCharacter()));
     }
 }

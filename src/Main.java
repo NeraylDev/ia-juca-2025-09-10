@@ -1,13 +1,18 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
 
-        Juca juca = new Juca();
+        ArrayList<Character> _characterList = new ArrayList<>();
+        _characterList.add(new Juca());
+        _characterList.add(new Bob());
 
         while (true)
         {
-            juca.DoAction();
+            for (Character character : _characterList)
+            {
+                character.Update();
+            }
         }
 
     }

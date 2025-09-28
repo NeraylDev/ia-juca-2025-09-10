@@ -1,5 +1,6 @@
-public interface State {
-    public void Enter();
-    public void Execute();
-    public void Leave();
+public interface State<C> {
+    C GetCharacter();
+    void Enter();
+    void Execute();
+    void Leave();
 }
